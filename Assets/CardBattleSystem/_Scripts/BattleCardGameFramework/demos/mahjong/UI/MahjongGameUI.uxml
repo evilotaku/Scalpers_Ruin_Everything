@@ -1,0 +1,17 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:e="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/CardBattleSystem/_Scripts/BattleCardGameFramework/demos/mahjong/UI/MahjongGameUI.uss?fileID=7433441132597879392&amp;guid=bcd580d2df939b54eb434916fbfa641d&amp;type=3#MahjongGameUI"/>
+    <ui:VisualElement class="mahjong-root">
+        <ui:VisualElement class="header">
+            <ui:Label name="wall-count-label" class="header-label"/>
+            <ui:Label name="active-player-label" class="header-label"/>
+        </ui:VisualElement>
+        <ui:Label text="River (Discarded Tiles):" class="section-title"/>
+        <ui:VisualElement name="river-container" class="river-container"/>
+        <ui:Label text="Your Hand (Click to Discard):" class="section-title"/>
+        <ui:VisualElement name="hand-container" class="hand-container"/>
+        <ui:VisualElement class="footer">
+            <ui:Button name="draw-button" text="Draw Tile" class="draw-button"/>
+            <ui:Label name="status-label" class="status-label"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

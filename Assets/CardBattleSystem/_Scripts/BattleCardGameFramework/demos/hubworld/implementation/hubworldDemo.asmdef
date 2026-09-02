@@ -1,0 +1,22 @@
+{
+    "name": "hubworldDemo",
+    "rootNamespace": "hubworld",
+    "references": [
+        "UnityEngine.UIElements",
+        "GUID:ee1e7f537b89293479754e0eb73c659c",
+        "GUID:ef65a05c55bb10f45b8fedd20bcc373b",
+        "GUID:3398f6dc188ee8845a0de9883bcbeab2",
+        "GUID:7323eb645db42de4eb874ce1be4d4b12",
+        "GUID:fe25561d224ed4743af4c60938a59d0b",
+        "GUID:5540e30183c82e84b954c033c388e06c"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

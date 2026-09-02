@@ -1,0 +1,31 @@
+{
+    "asset": "1d8e8780fc4f7374c80775137b2d3c2f",
+    "fileName": "01a02a39-4d98-7fe0-9282-0974e66d2dec.png",
+    "prompt": "Mahjong tile with \"6 dots\" symbol (six circles), front view, ivory material, slightly rounded corners, 2D game asset, high quality, stylized, hand-painted style.",
+    "negativePrompt": "",
+    "model": "gemini-3.1-flash",
+    "modelName": "Gemini 3.1 Nano Banana 2",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

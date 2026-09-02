@@ -13,7 +13,7 @@ public static class DeckValidatorService
 {
     // NOTE: This service requires access to the card static data dictionary.
     // For simulation purposes, we assume it's passed in or globally accessible for validation checks.
-    public static ICardCollection ValidateAndBuild(List<CardClientStateDTO> selectedCards, Dictionary<string, CardStaticData> staticDataDict)
+    public static ICardCollection ValidateAndBuild(List<HearthstoneCardUIState> selectedCards, Dictionary<string, CardStaticData> staticDataDict)
     {
         if (selectedCards == null || !selectedCards.Any())
         {
@@ -84,7 +84,7 @@ public class DeckCollection : ICardCollection
 
     public IPlayer Owner { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
 
-    public void AddCard(CardClientStateDTO card)
+    public void AddCard(HearthstoneCardUIState card)
     {
 
     }

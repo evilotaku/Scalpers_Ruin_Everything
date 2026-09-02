@@ -1,0 +1,31 @@
+{
+    "asset": "03027a167c7d0fc4f909da017f58d6b5",
+    "fileName": "01a02b47-813c-7c18-be20-15b03963bedd.png",
+    "prompt": "Mahjong tile with \"5 bamboos\" symbol (five green bamboo stalks), front view, ivory material, slightly rounded corners, 2D game asset, high quality, stylized, hand-painted style. White background.",
+    "negativePrompt": "",
+    "model": "gemini-3.1-flash",
+    "modelName": "Gemini 3.1 Nano Banana 2",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

@@ -1,0 +1,76 @@
+/*
+2026-08-22 AI-Tag
+This was created with the help of Assistant, a Unity Artificial Intelligence product.
+*/
+.mahjong-root {
+    flex-direction: column;
+    padding: 20px;
+    background-color: rgb(25, 102, 51);
+    height: 100%;
+}
+
+.header {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.header-label {
+    color: white;
+    font-size: 20px;
+}
+
+.section-title {
+    color: white;
+}
+
+.river-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    min-height: 100px;
+    background-color: rgba(0, 0, 0, 0.2);
+    margin-bottom: 20px;
+    padding: 5px;
+}
+
+.river-tile {
+    width: 40px;
+    height: 40px;
+    background-color: white;
+    color: black;
+    -unity-text-align: middle-center;
+    margin-right: 5px;
+    margin-bottom: 5px;
+    border-width: 1px;
+    border-color: gray;
+}
+
+.hand-container {
+    flex-direction: row;
+    min-height: 80px;
+    margin-bottom: 20px;
+    padding: 5px;
+}
+
+.hand-tile {
+    width: 60px;
+    height: 80px;
+    font-size: 16px;
+    margin-right: 2px;
+}
+
+.footer {
+    flex-direction: row;
+    align-items: center;
+}
+
+.draw-button {
+    height: 40px;
+    width: 120px;
+}
+
+.status-label {
+    color: yellow;
+    font-size: 24px;
+    margin-left: 20px;
+}

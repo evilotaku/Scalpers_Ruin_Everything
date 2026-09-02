@@ -82,7 +82,7 @@ namespace Assets._Scripts
             }
         }
 
-        private void UpdateOrCreateCreature(CardClientStateDTO card)
+        private void UpdateOrCreateCreature(HearthstoneCardUIState card)
         {
             if (_spawnedCreatures.TryGetValue(card.Id, out var controller))
             {
@@ -94,8 +94,8 @@ namespace Assets._Scripts
             }
         }
 
-        private void SpawnCreature(CardClientStateDTO card)
-        {
+        private void SpawnCreature(HearthstoneCardUIState card)
+{
             if (creaturePrefab == null) return;
 
             Vector3 spawnPos = Vector3.zero;

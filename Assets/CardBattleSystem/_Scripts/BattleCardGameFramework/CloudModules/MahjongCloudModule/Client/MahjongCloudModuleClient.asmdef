@@ -1,0 +1,22 @@
+{
+    "name": "MahjongCloudModuleClient",
+    "rootNamespace": "",
+    "references": [
+        "GUID:dcea414711a1d417c899526c51c49ae6",
+        "GUID:f220a277eefae4d3aa9e31c2b43bb307",
+        "GUID:cd7d88db3dc9e7b4590c6bc5c19fb5d5",
+        "GUID:ef65a05c55bb10f45b8fedd20bcc373b",
+        "GUID:3203a5bd0983b634e962989e5e53678e",
+        "GUID:c1f2ecd7a398d95468171d6ceeab370b",
+        "GUID:cdcc0e55f4f90794dbf52e853fb9564d"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

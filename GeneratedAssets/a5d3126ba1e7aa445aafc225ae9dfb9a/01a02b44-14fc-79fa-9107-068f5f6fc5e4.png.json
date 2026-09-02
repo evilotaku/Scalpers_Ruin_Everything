@@ -1,0 +1,31 @@
+{
+    "asset": "a5d3126ba1e7aa445aafc225ae9dfb9a",
+    "fileName": "01a02b44-14fc-79fa-9107-068f5f6fc5e4.png",
+    "prompt": "Mahjong tile with \"1 dot\" symbol (one large red circle), front view, ivory material, slightly rounded corners, 2D game asset, high quality, stylized, hand-painted style. White background.",
+    "negativePrompt": "",
+    "model": "gemini-3.1-flash",
+    "modelName": "Gemini 3.1 Nano Banana 2",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

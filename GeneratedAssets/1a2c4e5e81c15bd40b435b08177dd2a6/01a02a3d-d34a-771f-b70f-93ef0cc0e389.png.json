@@ -1,0 +1,31 @@
+{
+    "asset": "1a2c4e5e81c15bd40b435b08177dd2a6",
+    "fileName": "01a02a3d-d34a-771f-b70f-93ef0cc0e389.png",
+    "prompt": "Mahjong tile with \"West Wind\" symbol (Chinese character 西), front view, ivory material, slightly rounded corners, 2D game asset, high quality, stylized, hand-painted style.",
+    "negativePrompt": "",
+    "model": "gemini-3.1-flash",
+    "modelName": "Gemini 3.1 Nano Banana 2",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "asset": "a4dcb809d31b1e449ace063ca28e6e7d",
+    "fileName": "01a02b4e-4126-7d7a-9b66-871faedd352f.png",
+    "prompt": "Mahjong tile with \"South Wind\" symbol (Chinese character 南), front view, ivory material, slightly rounded corners, 2D game asset, high quality, stylized, hand-painted style. White background.",
+    "negativePrompt": "",
+    "model": "gemini-3.1-flash",
+    "modelName": "Gemini 3.1 Nano Banana 2",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

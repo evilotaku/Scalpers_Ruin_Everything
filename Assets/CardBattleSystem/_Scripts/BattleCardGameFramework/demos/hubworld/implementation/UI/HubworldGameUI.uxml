@@ -1,0 +1,96 @@
+<!--
+2026-08-28 AI-Tag
+This was created with the help of Assistant, a Unity Artificial Intelligence product.
+-->
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi:schemaLocation="UnityEngine.UIElements ../../../../../UIElementsSchema/UnityEngine.UIElements.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <ui:Style src="HubworldGameUI.uss" />
+    <ui:VisualElement name="root" class="hubworld-root">
+        <ui:VisualElement name="rival-area" class="area-top">
+            <ui:VisualElement name="rival-stats" class="stats-row rival-stats">
+                <ui:VisualElement class="stat-item">
+                    <ui:Label text="⚡" class="stat-icon" />
+                    <ui:Label name="rival-actions" text="0" class="stat-label" />
+                </ui:VisualElement>
+                <ui:VisualElement class="stat-item">
+                    <ui:Label text="◇" class="stat-icon" />
+                    <ui:Label name="rival-shards" text="0" class="stat-label" />
+                </ui:VisualElement>
+                <ui:VisualElement class="stat-item">
+                    <ui:Label text="🔥" class="stat-icon" />
+                    <ui:Label name="rival-heat" text="0" class="stat-label" />
+                </ui:VisualElement>
+                <ui:VisualElement class="stat-item">
+                    <ui:Label text="🏆" class="stat-icon" />
+                    <ui:Label name="rival-score" text="0" class="stat-label" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="game-board-row">
+                <ui:VisualElement name="rival-grid" class="grid-3x3 rival-grid">
+                    <ui:VisualElement class="grid-slot" />
+                    <ui:VisualElement class="grid-slot" />
+                    <ui:VisualElement class="grid-slot" />
+                    <ui:VisualElement class="grid-slot" />
+                    <ui:VisualElement class="grid-slot" />
+                    <ui:VisualElement class="grid-slot" />
+                    <ui:VisualElement class="grid-slot" />
+                    <ui:VisualElement class="grid-slot" />
+                    <ui:VisualElement class="grid-slot" />
+                </ui:VisualElement>
+                <ui:VisualElement name="rival-seeker" class="seeker-slot rival-seeker" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="central-area" class="area-mid">
+            <ui:VisualElement name="districts" class="districts-row">
+                <ui:Label name="network" text="Network: 0" class="district-counter" />
+                <ui:Label name="archives" text="Archives: 0" class="district-counter" />
+                <ui:Label name="scrap" text="Scrap: 0" class="district-counter" />
+            </ui:VisualElement>
+            <ui:VisualElement name="score-area" class="score-display">
+                <ui:Label name="score-label" text="Secured Agents: 0" />
+                <ui:Label name="turn-label" text="WAITING..." class="turn-indicator" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="local-area" class="area-bottom">
+            <ui:VisualElement class="game-board-row">
+                <ui:VisualElement name="local-grid" class="grid-3x3 local-grid">
+                    <ui:VisualElement class="grid-slot" />
+                    <ui:VisualElement class="grid-slot" />
+                    <ui:VisualElement class="grid-slot" />
+                    <ui:VisualElement class="grid-slot" />
+                    <ui:VisualElement class="grid-slot" />
+                    <ui:VisualElement class="grid-slot" />
+                    <ui:VisualElement class="grid-slot" />
+                    <ui:VisualElement class="grid-slot" />
+                    <ui:VisualElement class="grid-slot" />
+                </ui:VisualElement>
+                <ui:VisualElement name="local-seeker" class="seeker-slot local-seeker" />
+            </ui:VisualElement>
+            <ui:ScrollView name="council" class="hand-row" mode="Horizontal" />
+            <ui:VisualElement name="local-stats" class="stats-row local-stats">
+                <ui:VisualElement class="stat-item">
+                    <ui:Label text="⚡" class="stat-icon" />
+                    <ui:Label name="local-actions" text="0" class="stat-label" />
+                </ui:VisualElement>
+                <ui:VisualElement class="stat-item">
+                    <ui:Label text="◇" class="stat-icon" />
+                    <ui:Label name="local-shards" text="0" class="stat-label" />
+                </ui:VisualElement>
+                <ui:VisualElement class="stat-item">
+                    <ui:Label text="🔥" class="stat-icon" />
+                    <ui:Label name="local-heat" text="0" class="stat-label" />
+                </ui:VisualElement>
+                <ui:VisualElement class="stat-item">
+                    <ui:Label text="🏆" class="stat-icon" />
+                    <ui:Label name="local-score" text="0" class="stat-label" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="action-panel" class="action-panel">
+            <ui:Button name="gain-shard-btn" text="Gain Shard" class="action-btn" />
+            <ui:Button name="draw-btn" text="Draw Card" class="action-btn" />
+            <ui:Button name="collect-card-btn" text="Collect Card" class="action-btn" />
+            <ui:Button name="collect-shard-btn" text="Collect Shard" class="action-btn" />
+            <ui:Button name="end-turn-btn" text="End Turn" class="action-btn action-btn--high-priority" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

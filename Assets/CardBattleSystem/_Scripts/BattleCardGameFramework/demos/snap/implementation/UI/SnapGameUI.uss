@@ -1,6 +1,10 @@
+/*
+2026-08-22 AI-Tag
+This was created with the help of Assistant, a Unity Artificial Intelligence product.
+*/
 .location {
     width: 250px;
-    height: 400px;
+    height: 700px;
     background-color: rgb(50, 50, 50);
     border-radius: 10px;
     border-width: 2px;
@@ -26,12 +30,38 @@
     font-size: 32px;
 }
 
-.board {
-    flex-grow: 1;
-    width: 100%;
-    flex-wrap: wrap;
+.board-grid {
+    width: 180px;
+    height: 260px;
     flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: flex-start;
+}
+
+.location-card {
+    width: 80px;
+    height: 120px;
+    background-color: rgb(100, 100, 100);
+    border-radius: 5px;
+    border-width: 2px;
+    border-color: white;
     justify-content: center;
+    align-items: center;
+}
+
+.location-card-back {
+    background-color: rgb(50, 50, 50);
+}
+
+.location-card-front {
+    background-color: rgb(150, 50, 50);
+}
+
+.card-placeholder {
+    width: 80px;
+    height: 120px;
+    margin: 5px;
 }
 
 .card {
@@ -45,10 +75,15 @@
     padding: 5px;
     align-items: center;
     justify-content: center;
+    -unity-text-align: middle-center;
+}
+
+.board-grid .card {
+    margin: 0;
 }
 
 .card Label {
     color: white;
-    font-size: 10px;
+    font-size: 12px;
     -unity-text-align: middle-center;
 }

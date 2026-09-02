@@ -1,0 +1,17 @@
+{
+    "name": "hubworldCore",
+    "rootNamespace": "hubworld",
+    "references": [
+        "GUID:ee1e7f537b89293479754e0eb73c659c",
+        "GUID:ef65a05c55bb10f45b8fedd20bcc373b"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

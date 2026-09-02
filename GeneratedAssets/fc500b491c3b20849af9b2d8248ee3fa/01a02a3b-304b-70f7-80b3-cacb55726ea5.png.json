@@ -1,0 +1,31 @@
+{
+    "asset": "fc500b491c3b20849af9b2d8248ee3fa",
+    "fileName": "01a02a3b-304b-70f7-80b3-cacb55726ea5.png",
+    "prompt": "Mahjong tile with \"8 bamboos\" symbol (eight green bamboo stalks), front view, ivory material, slightly rounded corners, 2D game asset, high quality, stylized, hand-painted style.",
+    "negativePrompt": "",
+    "model": "gemini-3.1-flash",
+    "modelName": "Gemini 3.1 Nano Banana 2",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

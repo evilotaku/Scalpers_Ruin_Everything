@@ -2,8 +2,7 @@
     "name": "snapDemo",
     "rootNamespace": "snap",
     "references": [
-        "GUID:ee1e7f537b89293479754e0eb73c659c",
-        "GUID:f51ebe6a0ceec4240a699833d6309b23"
+        "GUID:ee1e7f537b89293479754e0eb73c659c"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
@@ -13,5 +12,5 @@
     "autoReferenced": true,
     "defineConstraints": [],
     "versionDefines": [],
-    "noEngineReferences": false
+    "noEngineReferences": true
 }

@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Unity.Properties;
 using Unity.Services.Multiplayer;
 using Unity.Services.Multiplayer.Components;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Blocks.Sessions
@@ -88,10 +89,16 @@ namespace Blocks.Sessions
             return MultiplayerService.Instance != null;
         }
 
-        public async Task<ISession> MatchmakeSessionAsync(SessionConnector connection)
+        public async Task<ISession> MatchmakeSessionAsync(ScriptableObject connection)
         {
-            connection.WithQuickJoin().Execute();
-            return connection.MultiplayerSession.Session;
+            if (connection is MatchmakingSessionConnector matchmakingConnector)
+            {
+                return await matchmakingConnector.ExecuteAsync();
+            }else            
+            {
+                (connection as SessionConnector).Execute();
+                return (connection as SessionConnector)?.MultiplayerSession?.Session;
+            }
         }
 
         public void Dispose()

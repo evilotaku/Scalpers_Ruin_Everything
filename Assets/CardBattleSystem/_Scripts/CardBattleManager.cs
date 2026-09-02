@@ -14,7 +14,7 @@ namespace Assets._Scripts
 {
     public class CardBattleManager : MonoBehaviour
     {
-        public enum ModuleType { Hearthstone, Snap, Mahjong, Dungeon }
+        public enum ModuleType { Hearthstone, Snap, Mahjong, Hubworld, Dungeon }
 
         [Header("Module Configuration")]
         public ModuleType activeModule = ModuleType.Hearthstone;
@@ -45,9 +45,11 @@ namespace Assets._Scripts
                 case ModuleType.Mahjong:
                     m_Client = new MahjongCloudModuleClient(SessionId);
                     break;
-                case ModuleType.Hearthstone:
-                default:
+                case ModuleType.Hearthstone:                
                     m_Client = new HearthstoneCloudModuleClient(SessionId);
+                    break;
+                case ModuleType.Hubworld:
+                    m_Client = new HubworldCloudModuleClient(SessionId);
                     break;
             }
         }
@@ -94,9 +96,36 @@ namespace Assets._Scripts
                 {
                     case HearthstoneCloudModuleClient hsClient:
                         {
-                            var result = await hsClient.CreateGame(null, opponentPlayer.Id, p1Deck, p2Deck);
-                            var dtoType = GetCurrentDTOType();
-                            m_CurrentState = JsonConvert.DeserializeObject(JsonConvert.SerializeObject(result), dtoType) as BaseGameClientStateDTO;
+                            string json = await hsClient.CreateGame(default, opponentPlayer.Id, p1Deck, p2Deck); 
+
+                            m_CurrentState = JsonConvert.DeserializeObject<HearthstoneUIState>(json);
+                            break;
+                        }
+
+                    case MahjongCloudModuleClient mahjongClient:
+                        {
+                            var opponentIds = session.Players.Where(p => p.Id != AuthenticationService.Instance.PlayerId).Select(p => p.Id).ToList();
+                            // Ensure we have 3 opponents for Mahjong
+                            string p2 = opponentIds.Count > 0 ? opponentIds[0] : "";
+                            string p3 = opponentIds.Count > 1 ? opponentIds[1] : "";
+                            string p4 = opponentIds.Count > 2 ? opponentIds[2] : "";
+
+                            string json = await mahjongClient.CreateGame(default, p2, p3, p4);
+                            m_CurrentState = JsonConvert.DeserializeObject<MahjongUIState>(json);
+                            break;
+                        }
+
+                    case SnapCloudModuleClient snapClient:
+                        {                          
+                            string json = await snapClient.CreateGame(default, opponentPlayer.Id);
+                            m_CurrentState = JsonConvert.DeserializeObject<SnapUIState>(json);
+                            break;
+                        }
+
+                    case HubworldCloudModuleClient hubworldClient:
+                        {
+                            string json = await hubworldClient.CreateGame(default, opponentPlayer.Id, p1Deck, p2Deck);
+                            m_CurrentState = JsonConvert.DeserializeObject<HubworldUIState>(json);
                             break;
                         }
 
@@ -104,9 +133,10 @@ namespace Assets._Scripts
                         m_CurrentState = await m_Client.GetPlayerState();
                         break;
                 }
+
                 print("Game created successfully!");
             }
-            catch (CloudCodeException e)
+            catch (Exception e)
             {
                 Debug.LogError($"Failed to create game: {e.Message}");
                 OnErrorOccurred?.Invoke(e.Message);
@@ -162,6 +192,40 @@ namespace Assets._Scripts
             }
         }
 
+        public async Task DrawCardAsync()
+        {
+            if (string.IsNullOrEmpty(SessionId) || m_Client == null) return;
+
+            try
+            {
+                m_CurrentState = await m_Client.DrawCard();
+
+                OnGameStateUpdated?.Invoke(m_CurrentState);
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"Failed to draw card: {e.Message}");
+                OnErrorOccurred?.Invoke(e.Message);
+            }
+        }
+
+        public async Task DiscardCardAsync(int cardId)
+        {
+            if (string.IsNullOrEmpty(SessionId) || m_Client == null) return;
+
+            try
+            {
+                m_CurrentState = await m_Client.DiscardCard(cardId);
+
+                OnGameStateUpdated?.Invoke(m_CurrentState);
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"Failed to discard card: {e.Message}");
+                OnErrorOccurred?.Invoke(e.Message);
+            }
+        }
+
         /// <summary>
         /// Attack a target on the board or opponent player using an active monster.
         /// </summary>
@@ -202,6 +266,63 @@ namespace Assets._Scripts
             }
         }
 
+        public async Task GainShardAsync()
+        {
+            if (string.IsNullOrEmpty(SessionId) || m_Client == null) return;
+
+            try
+            {
+                if (m_Client is HubworldCloudModuleClient hubworldClient)
+                {
+                    m_CurrentState = await hubworldClient.GainShard();
+                    OnGameStateUpdated?.Invoke(m_CurrentState);
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"Failed to gain shard: {e.Message}");
+                OnErrorOccurred?.Invoke(e.Message);
+            }
+        }
+
+        public async Task DelveAsync(int pathIndex)
+        {
+            if (string.IsNullOrEmpty(SessionId) || m_Client == null) return;
+
+            try
+            {
+                if (m_Client is HubworldCloudModuleClient hubworldClient)
+                {
+                    m_CurrentState = await hubworldClient.Delve(pathIndex);
+                    OnGameStateUpdated?.Invoke(m_CurrentState);
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"Failed to delve: {e.Message}");
+                OnErrorOccurred?.Invoke(e.Message);
+            }
+        }
+
+        public async Task CollectAsync(int cardId, int collectType)
+        {
+            if (string.IsNullOrEmpty(SessionId) || m_Client == null) return;
+
+            try
+            {
+                if (m_Client is HubworldCloudModuleClient hubworldClient)
+                {
+                    m_CurrentState = await hubworldClient.Collect(cardId, collectType);
+                    OnGameStateUpdated?.Invoke(m_CurrentState);
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"Failed to collect: {e.Message}");
+                OnErrorOccurred?.Invoke(e.Message);
+            }
+        }
+
         SubscriptionEventCallbacks callbacks = new();
         public async Task SubscribeToPlayerMessages()
         {
@@ -236,12 +357,14 @@ namespace Assets._Scripts
             switch (activeModule)
             {
                 case ModuleType.Snap:
-                    return typeof(BaseGameClientStateDTO).Assembly.GetType("snap.SnapGameClientStateDTO");
+                    return typeof(SnapUIState);
                 case ModuleType.Mahjong:
-                    return typeof(BaseGameClientStateDTO).Assembly.GetType("mahjong.MahjongGameClientStateDTO");
+                    return typeof(MahjongUIState);
+                case ModuleType.Hubworld:
+                    return typeof(HubworldUIState);
                 case ModuleType.Hearthstone:
                 default:
-                    return typeof(BaseGameClientStateDTO).Assembly.GetType("BattleCardGameFramework.HearthstoneGameClientStateDTO");
+                    return typeof(HearthstoneUIState);
             }
         }
 

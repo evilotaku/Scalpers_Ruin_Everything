@@ -1,0 +1,31 @@
+{
+    "asset": "7ae40303567d62b40b25c7d91195ec7a",
+    "fileName": "01a02a3b-5d78-7670-96c1-7e56d0fc31f7.png",
+    "prompt": "Mahjong tile with \"9 bamboos\" symbol (nine green bamboo stalks), front view, ivory material, slightly rounded corners, 2D game asset, high quality, stylized, hand-painted style.",
+    "negativePrompt": "",
+    "model": "gemini-3.1-flash",
+    "modelName": "Gemini 3.1 Nano Banana 2",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

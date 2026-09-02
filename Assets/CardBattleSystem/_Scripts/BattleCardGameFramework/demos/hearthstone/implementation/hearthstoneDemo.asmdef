@@ -2,7 +2,8 @@
     "name": "hearthstoneDemo",
     "rootNamespace": "",
     "references": [
-        "GUID:ee1e7f537b89293479754e0eb73c659c"
+        "GUID:ee1e7f537b89293479754e0eb73c659c",
+        "GUID:f3cfe2ecaa5029c4ab5c899985bc044c"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
