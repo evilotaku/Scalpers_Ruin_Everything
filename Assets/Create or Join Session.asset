@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Create or Join Session
   m_EditorClassIdentifier: Unity.Services.Multiplayer::Unity.Services.Multiplayer.Components.SessionConnector
   m_MultiplayerSession: {fileID: 11400000, guid: afe479922d880dc40876f76bcff53916, type: 2}
-  m_ConnectorType: 0
+  m_ConnectorType: 1
   m_CreateOrJoinSessionId: QuickJoin_ID
   m_CreateSessionOptions:
     m_MaxPlayers: 4
@@ -37,6 +37,9 @@ MonoBehaviour:
     m_SessionId: 
     m_SessionCode: 
     m_Password: 
+  m_QuickJoinSettings:
+    m_Timeout: 5
+    m_CreateSession: 1
   m_Events:
     ExecutionStarted:
       m_PersistentCalls:

@@ -7,8 +7,7 @@ using UnityEngine;
 [DefaultExecutionOrder(-10)]
 public class PlayerSpawnManager : MonoBehaviour
 {
-    [SerializeField] private Transform[] _dungeonSpawnPoints;
-    [SerializeField] private Transform[] _lobbySpawnPoints;
+    [SerializeField] private Transform[] _spawnPoints;
 
     private int _nextSpawnIndex;
 
@@ -19,8 +18,6 @@ public class PlayerSpawnManager : MonoBehaviour
         NetworkManager.Singleton.ConnectionApprovalCallback += OnApprove;
         NetworkManager.Singleton.OnClientConnectedCallback += OnClientConnected;
         NetworkManager.Singleton.OnServerStopped += OnServerStopped;
-
-        //GameManager.OnGameStarted += OnGameStarted;
     }
 
     private void OnDestroy()
@@ -29,14 +26,12 @@ public class PlayerSpawnManager : MonoBehaviour
         NetworkManager.Singleton.ConnectionApprovalCallback -= OnApprove;
         NetworkManager.Singleton.OnClientConnectedCallback -= OnClientConnected;
         NetworkManager.Singleton.OnServerStopped -= OnServerStopped;
-
-        //GameManager.OnGameStarted -= OnGameStarted;
     }
 
     // Approve up to 4 players; tell NGO we handle spawning ourselves.
     private void OnApprove(NetworkManager.ConnectionApprovalRequest req, NetworkManager.ConnectionApprovalResponse res)
     {
-        res.Approved = _nextSpawnIndex < _dungeonSpawnPoints.Length;
+        res.Approved = _nextSpawnIndex < _spawnPoints.Length;
         res.CreatePlayerObject = false;
     }
 
@@ -44,15 +39,10 @@ public class PlayerSpawnManager : MonoBehaviour
     private void OnClientConnected(ulong clientId)
     {
         if (!NetworkManager.Singleton.IsServer) return;
-        if (_nextSpawnIndex >= _dungeonSpawnPoints.Length) return;
+        if (_nextSpawnIndex >= _spawnPoints.Length) return;
 
         int spawnIndex = _nextSpawnIndex++;
-        
-        bool inLobby = GameManager.Instance != null && GameManager.Instance.CurrentState.Value == GameState.Lobby;
-        Transform spawn = (inLobby && _lobbySpawnPoints != null && spawnIndex < _lobbySpawnPoints.Length) 
-            ? _lobbySpawnPoints[spawnIndex] 
-            : _dungeonSpawnPoints[spawnIndex];
-
+        Transform spawn = _spawnPoints[spawnIndex];
         var prefab = NetworkManager.Singleton.NetworkConfig.PlayerPrefab;
         if (prefab == null) { Debug.LogError("[SpawnManager] PlayerPrefab is null on NetworkConfig!"); return; }
 
@@ -64,30 +54,6 @@ public class PlayerSpawnManager : MonoBehaviour
 
         var colour = go.GetComponent<PlayerColour>();
         if (colour != null) colour.PlayerIndex.Value = spawnIndex;
-    }
-
-    public void StartDungeon()
-    {
-        if (!NetworkManager.Singleton.IsServer) return;
-
-        foreach (var client in NetworkManager.Singleton.ConnectedClientsList)
-        {
-            var playerObject = client.PlayerObject;
-            if (playerObject != null)
-            {
-                var colour = playerObject.GetComponent<PlayerColour>();
-                if (colour != null)
-                {
-                    int index = colour.PlayerIndex.Value;
-                    if (index < _dungeonSpawnPoints.Length)
-                    {
-                        var target = _dungeonSpawnPoints[index];
-                        playerObject.transform.position = target.position;
-                        playerObject.transform.rotation = target.rotation;
-                    }
-                }
-            }
-        }
     }
 
     // Reset the index when the session ends so the next host starts fresh.

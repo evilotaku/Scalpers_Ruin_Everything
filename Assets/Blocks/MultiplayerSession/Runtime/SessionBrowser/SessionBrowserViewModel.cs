@@ -136,15 +136,18 @@ namespace Blocks.Sessions
             }
         }
 
-        public async Task JoinSessionAsync(JoinSessionOptions options)
+        public async Task JoinSessionAsync(ScriptableObject connection)
         {
-            try
+            if (connection is MatchmakingSessionConnector matchmakingConnector)
             {
-                await MultiplayerService.Instance.JoinSessionByIdAsync(GetSelectedSessionId(), options);
-            }
-            catch (Exception exception)
-            {
-                Debug.LogException(exception);
+                try
+                {
+                    await MultiplayerService.Instance.JoinSessionByIdAsync(GetSelectedSessionId(), matchmakingConnector.ToJoinSessionOptions());
+                }
+                catch (Exception exception)
+                {
+                    Debug.LogException(exception);
+                }
             }
         }
 
