@@ -1,5 +1,3 @@
-using Assets._Scripts;
-using mahjong;
 using System;
 using Unity.Netcode;
 using Unity.Services.Multiplayer.Components;
@@ -17,9 +15,6 @@ public class GameManager : NetworkBehaviour
     // C# event — safe to subscribe before the network starts (LobbyController, FPSController).
     public static event Action OnGameStarted;
 
-    private CardBattleManager cardBattleManager;
-    private PlayerSpawnManager playerSpawnManager;
-
     public NetworkVariable<GameState> CurrentState = new NetworkVariable<GameState>(
         GameState.Lobby,
         NetworkVariableReadPermission.Everyone,
@@ -27,12 +22,7 @@ public class GameManager : NetworkBehaviour
 
     public MultiplayerSession Lobby;
 
-    private void Awake()
-    {
-        Instance = this;
-        cardBattleManager = GetComponent<CardBattleManager>();
-        playerSpawnManager = GetComponent<PlayerSpawnManager>();
-    }
+    private void Awake() => Instance = this;
 
     public override void OnNetworkSpawn()
     {
@@ -50,21 +40,5 @@ public class GameManager : NetworkBehaviour
     {
         if (!IsServer) return;
         CurrentState.Value = GameState.Playing;
-        switch (cardBattleManager.activeModule)
-        {
-            case CardBattleManager.ModuleType.Hearthstone:
-                FindAnyObjectByType<HearthstoneUI>().enabled = true;
-                break;
-            case CardBattleManager.ModuleType.Snap:
-                FindAnyObjectByType<SnapGameUI>().enabled = true;
-                break;
-            case CardBattleManager.ModuleType.Mahjong:
-                FindAnyObjectByType<MahjongGameUI>().enabled = true;
-                break;
-            case CardBattleManager.ModuleType.Dungeon:
-                playerSpawnManager.StartDungeon();
-                break;
-
-        }
     }
 }

@@ -36,7 +36,7 @@ namespace Blocks.Sessions
     /// <summary>
     /// A version of SessionConnector that includes an option for MatchMaking Quickjoin.
     /// </summary>
-    [CreateAssetMenu(fileName = "MatchmakingSessionConnector", menuName = "Services/Blocks/Session/Matchmaking Session Connector")]
+    [CreateAssetMenu(fileName = "MatchmakingSessionConnector", menuName = "Services/Multiplayer/Session Connector/QuickJoin Session Connector")]
     public sealed class MatchmakingSessionConnector : ScriptableObject
     {
         [Tooltip("The MultiplayerSession to assign the created or joined session to.")]
